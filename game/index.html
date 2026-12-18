@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ember Sigils — a duel of sigil cards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Title screen -->
+    <section id="title-screen">
+      <div class="sigil-row">
+        <span style="color:#e23b2e">&#9650;</span>
+        <span style="color:#2b7de9">&#9679;</span>
+        <span style="color:#2fae4e">&#9670;</span>
+        <span style="color:#d98e1f">&#9632;</span>
+      </div>
+      <h1>EMBER SIGILS</h1>
+      <h2>A duel of sigil cards — outwit the Warden, suit by suit.</h2>
+      <div class="rules">
+        <b>Flame &#9650;</b> burns the Warden &nbsp;·&nbsp; <b>Tide &#9679;</b> mends your life &nbsp;·&nbsp;
+        <b>Thorn &#9670;</b> stings now and poisons next turn &nbsp;·&nbsp; <b>Stone &#9632;</b> raises shield.<br>
+        <b>Sigil Surge:</b> play two cards of the same suit in one turn and the second hits double.<br>
+        <b>Triad:</b> play three different suits in one turn and gain +1 ember at once.<br>
+        The Warden shows its focus before it acts — read it, then answer it. First life to 0 loses.
+      </div>
+      <button id="start-button" class="big-button">Begin the Duel</button>
+      <p class="hint">Mouse or keyboard: keys 1–7 play a card, Space ends your turn.</p>
+    </section>
+
+    <!-- The table -->
+    <section id="table" class="hidden">
+      <div class="top-row">
+        <div class="duelist">
+          <div class="avatar">&#129497;</div>
+          <div>
+            <div class="name">The Warden</div>
+            <div class="sub">Keeper of the old sigils</div>
+          </div>
+        </div>
+        <div id="foe-hand"></div>
+        <div class="life-box" id="foe-life-box">
+          <span id="foe-poison" class="poison hidden"></span>
+          <span id="foe-shield" class="shield hidden"></span>
+          <span id="foe-life" class="life"></span>
+        </div>
+      </div>
+
+      <div class="mid-row">
+        <div id="centre">
+          <div id="turn-banner"></div>
+          <div id="played-row"></div>
+          <div id="surge-banner"></div>
+          <div id="log"></div>
+        </div>
+        <div id="side-panel">
+          <div id="ember-box">
+            <div class="label">EMBER</div>
+            <div id="ember-pips"></div>
+            <div id="ember-count"></div>
+          </div>
+          <div id="turn-box"><span id="turn-label"></span></div>
+          <button id="end-turn">End Turn</button>
+          <div id="intent-box"></div>
+          <div id="score-box"><span id="score-label"></span></div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="duelist">
+          <div class="avatar">&#129492;</div>
+          <div>
+            <div class="name">You</div>
+            <div class="sub">Sigil duelist</div>
+          </div>
+        </div>
+        <div class="life-box" id="player-life-box">
+          <span id="player-poison" class="poison hidden"></span>
+          <span id="player-shield" class="shield hidden"></span>
+          <span id="player-life" class="life"></span>
+        </div>
+      </div>
+      <div id="player-hand"></div>
+    </section>
+
+    <!-- Win screen -->
+    <section id="win-screen" class="end-screen win hidden">
+      <h1>VICTORY</h1>
+      <p class="end-sub">The Warden bows. The sigils are yours.</p>
+      <div class="stats" id="win-stats"></div>
+      <button id="rematch-win" class="big-button">Duel Again</button>
+      <p class="hint"><button id="title-win" class="pill" style="margin-top:16px;color:#ffe9a8">Back to title</button></p>
+    </section>
+
+    <!-- Loss screen -->
+    <section id="loss-screen" class="end-screen loss hidden">
+      <h1>DEFEAT</h1>
+      <p class="end-sub">Your sigils fade. The Warden keeps the table.</p>
+      <div class="stats" id="loss-stats"></div>
+      <button id="rematch-loss" class="big-button">Duel Again</button>
+      <p class="hint"><button id="title-loss" class="pill" style="margin-top:16px;color:#ffe9a8">Back to title</button></p>
+    </section>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
